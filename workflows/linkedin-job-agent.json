@@ -1,0 +1,959 @@
+{
+  "name": "n8n LinkedIn Jobs",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -100,
+        -140
+      ],
+      "id": "c019e204-2dfd-4af8-b9c0-87b72d0d2c67",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        60
+      ],
+      "id": "2faeb3e6-c3cf-44bd-ac60-29f4b86392b2",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "operation": "Run actor and get dataset",
+        "actorSource": "store",
+        "actorId": {
+          "__rl": true,
+          "value": "hKByXkMQaC5Qt9UMN",
+          "mode": "list",
+          "cachedResultName": "Linkedin Jobs Scraper (curious_coder/linkedin-jobs-scraper)",
+          "cachedResultUrl": "https://console.apify.com/actors/hKByXkMQaC5Qt9UMN/input"
+        },
+        "customBody": "{\n  \"count\": 40,\n  \"scrapeCompany\": true,\n  \"urls\": [\n    \"https://www.linkedin.com/jobs/search/?keywords=%22fresher%22%20OR%20%22new%20grad%22%20OR%20%22graduate%20software%20engineer%22%20OR%20%22associate%20software%20engineer%22%20OR%20%22software%20engineer%20i%22%20OR%20%22sde%20i%22&location=Bengaluru%2C%20Karnataka%2C%20India&f_JT=F&f_TPR=r86400\",\n    \"https://www.linkedin.com/jobs/search/?keywords=%22fresher%22%20OR%20%22new%20grad%22%20OR%20%22graduate%20software%20engineer%22%20OR%20%22associate%20software%20engineer%22%20OR%20%22software%20engineer%20i%22%20OR%20%22sde%20i%22&location=Hyderabad%2C%20Telangana%2C%20India&f_JT=F&f_TPR=r86400\",\n    \"https://www.linkedin.com/jobs/search/?keywords=%22entry%20level%20software%20engineer%22%20OR%20%22junior%20software%20engineer%22%20OR%20%22junior%20developer%22%20OR%20%22trainee%20software%20engineer%22&location=Bengaluru%2C%20Karnataka%2C%20India&f_JT=F&f_TPR=r86400\",\n    \"https://www.linkedin.com/jobs/search/?keywords=%22entry%20level%20software%20engineer%22%20OR%20%22junior%20software%20engineer%22%20OR%20%22junior%20developer%22%20OR%20%22trainee%20software%20engineer%22&location=Hyderabad%2C%20Telangana%2C%20India&f_JT=F&f_TPR=r86400\",\n    \"https://www.linkedin.com/jobs/search/?keywords=%22machine%20learning%20intern%22%20OR%20%22ai%20intern%22%20OR%20%22data%20analyst%20fresher%22%20OR%20%22data%20engineer%20fresher%22%20OR%20%22research%20engineer%20fresher%22&location=Bengaluru%2C%20Karnataka%2C%20India&f_JT=F&f_TPR=r86400\"\n  ]\n}",
+        "timeout": 300,
+        "build": "latest"
+      },
+      "type": "@apify/n8n-nodes-apify.apify",
+      "typeVersion": 1,
+      "position": [
+        160,
+        60
+      ],
+      "id": "46911e2d-a185-45ec-842d-38d37b56e4de",
+      "name": "Apify",
+      "alwaysOutputData": true,
+      "retryOnFail": true,
+      "credentials": {
+        "apifyApi": {
+          "id": "REPLACE_IN_N8N",
+          "name": "apifyApi credential"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "n8n-jobs",
+          "cachedResultUrl": "REPLACE_GOOGLE_SHEET_URL"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "REPLACE_GOOGLE_SHEET_URL"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        380,
+        -100
+      ],
+      "id": "bf5640fe-a568-4422-8f6f-e61c3a55663f",
+      "name": "Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_IN_N8N",
+          "name": "googleSheetsOAuth2Api credential"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "5dbfe977-461f-4a09-a463-15db8a20e726",
+              "name": "id",
+              "value": "={{ $json.id }}",
+              "type": "string"
+            },
+            {
+              "id": "e2715c2f-12cb-4a8c-bbc1-ef26aebb9c46",
+              "name": "title",
+              "value": "={{ $json.title }}",
+              "type": "string"
+            },
+            {
+              "id": "4f590849-e5a9-485b-991e-785a61c8a82a",
+              "name": "companyName",
+              "value": "={{ $json.companyName }}",
+              "type": "string"
+            },
+            {
+              "id": "1a514873-a1e9-41dc-bbfc-885a55757acf",
+              "name": "location",
+              "value": "={{ $json.location }}",
+              "type": "string"
+            },
+            {
+              "id": "6ffcf945-ef92-46ff-bcfc-b3fb52de3b42",
+              "name": "companyLinkedinUrl",
+              "value": "={{ $json.companyLinkedinUrl }}",
+              "type": "string"
+            },
+            {
+              "id": "ba443471-f3cd-49d6-a668-cfa4e7ba8689",
+              "name": "link",
+              "value": "={{ $json.link }}",
+              "type": "string"
+            },
+            {
+              "id": "297e83e6-a9da-4b33-b7b7-bcb630d9b7c2",
+              "name": "applyUrl",
+              "value": "={{ $json.applyUrl || $json.link }}",
+              "type": "string"
+            },
+            {
+              "id": "fdd3d9aa-ab8e-415b-8841-6838638a87c9",
+              "name": "descriptionText",
+              "value": "={{ ($json.descriptionText || '').substring(0,4000) }}",
+              "type": "string"
+            },
+            {
+              "id": "99b23001-739e-445c-9080-d1d6c392d736",
+              "name": "employmentType",
+              "value": "={{ $json.employmentType }}",
+              "type": "string"
+            },
+            {
+              "id": "e7f57744-d8ce-45f6-97e0-b9b752108f65",
+              "name": "jobFunction",
+              "value": "={{ $json.jobFunction }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        380,
+        60
+      ],
+      "id": "7950d269-ff4c-4e5f-acf7-8ed1f1351089",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "mergeByFields": {
+          "values": [
+            {
+              "field1": "ID",
+              "field2": "id"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.compareDatasets",
+      "typeVersion": 2.3,
+      "position": [
+        640,
+        20
+      ],
+      "id": "a4adbe96-03a7-4e61-9ba2-d5694a1678d2",
+      "name": "Compare Datasets"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "fcc6360a-0a41-458f-b592-0c09bfebcbc7",
+              "leftValue": "={{ $json.title }}",
+              "rightValue": "Software",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "398bd048-c295-4f29-8370-0e53c2d78662",
+              "leftValue": "={{ $json.title }}",
+              "rightValue": "Engineer",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "5008cfcf-99ba-4ff9-9c4d-34bbeda8d9a0",
+              "leftValue": "={{ $json.title }}",
+              "rightValue": "Analyst",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "c85e1cb2-461b-40d4-8c3d-510099913f13",
+              "leftValue": "={{ $json.title }}",
+              "rightValue": "Developer",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "59b972e4-d9aa-4208-9f1c-8b32020f7bc4",
+              "leftValue": "={{ $json.title }}",
+              "rightValue": "SDE",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "01d0e3a8-c6bd-40df-a371-7aca305ffb2f",
+              "leftValue": "={{ $json.title }}",
+              "rightValue": "Data",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "464226ee-9cbe-465a-94fa-d0c55707245f",
+              "leftValue": "={{ $json.title }}",
+              "rightValue": "Machine Learning",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "d4efe60e-463e-42b1-aa44-179f98aeb853",
+              "leftValue": "={{ $json.title }}",
+              "rightValue": "AI",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "223acb0c-4db7-41d0-b915-476d4664734e",
+              "leftValue": "={{ $json.title }}",
+              "rightValue": "Backend",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "c3430840-d977-46de-ba71-8a3a6a126da0",
+              "leftValue": "={{ $json.title }}",
+              "rightValue": "Associate",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        860,
+        120
+      ],
+      "id": "6c0463f6-7db0-4d12-9943-693be311a331",
+      "name": "Filter",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Title:\n{{ $json.title }}\n\nCompany:\n{{ $json.companyName }}\n\nDescription:\n{{ $json.descriptionText.substring(0,2500) }}",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "=You are an AI recruiter assistant.\n\nCandidate:\n- M.Tech CSE student from IIIT Delhi\n- Fresher\n- Experience: 0 years\n- Skills: Python, SQL, JavaScript, C, C++, n8n, AI, Machine Learning, Data Analysis\n\nReturn exactly one word only:\nYES\nor\nNO\n\nReturn YES only if:\n- Title contains Fresher, New Grad, Graduate, Associate, Entry Level, Trainee, Intern, Software Engineer I, SDE I, Junior Developer\n- OR description clearly says fresher, 0 years, 0-1 years, entry-level, campus graduate, recent graduate\n- OR it is a technical software/data/AI role and experience requirement is not mentioned\n\nReturn NO if:\n- Title contains Senior, Lead, Staff, Principal, Architect, Manager, Director, II, III\n- Description mentions 2+ years, 3+ years, 4+ years, 5+ years, 8+ years, proven experience, strong production experience\n- Role is Salesforce-only, SAP, ServiceNow, DevOps-only, QA-only, testing-only, support-only, business analyst, sales, HR, finance-only\n- If salary/CTC is clearly below 15 LPA, return NO\n- If unsure whether it is fresher-friendly, return NO\n\nDo not explain.\nDo not add punctuation.\nOutput must be exactly YES or NO."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2,
+      "position": [
+        1440,
+        140
+      ],
+      "id": "3fdc684a-f1f2-4ba3-917e-10ef83805fa5",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "6d034813-4f5f-4da2-b281-50a8e9ea38d6",
+              "leftValue": "={{ $json.output.trim().toUpperCase() }}",
+              "rightValue": "YES",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1800,
+        140
+      ],
+      "id": "f29cdae3-b7df-440d-8281-e34ec33a78c5",
+      "name": "If"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1920,
+        420
+      ],
+      "id": "9188c40d-bbb0-49a6-b40c-432e0ed53871",
+      "name": "No Operation, do nothing"
+    },
+    {
+      "parameters": {
+        "options": {
+          "reset": false
+        }
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        1060,
+        120
+      ],
+      "id": "14b04aec-f5d2-45b8-a672-ef8a0a839ccc",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "model": "llama-3.3-70b-versatile",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        1400,
+        340
+      ],
+      "id": "99f1ac67-17e3-4a9e-9544-2255476fef49",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "REPLACE_IN_N8N",
+          "name": "groqApi credential"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": "llama-3.3-70b-versatile",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        1840,
+        -100
+      ],
+      "id": "3f2cfd4d-0154-46b4-8ce0-9585464c686e",
+      "name": "Groq Chat Model1",
+      "credentials": {
+        "groqApi": {
+          "id": "REPLACE_IN_N8N",
+          "name": "groqApi credential"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "n8n-jobs",
+          "cachedResultUrl": "REPLACE_GOOGLE_SHEET_URL"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "REPLACE_GOOGLE_SHEET_URL"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Title": "={{ $json.title }}",
+            "Company Name": "={{ $json.companyName }}",
+            "Location": "={{ $json.location }}",
+            "Apply URL": "={{$json.applyUrl}}",
+            "Link": "={{$json.jobUrl}}",
+            "Fit Summary": "={{ $json.fit_summary }}",
+            "Missing Skills": "={{ $json.missing_skills }}",
+            "ID": "{{$('Loop Over Items').item.json.id}}",
+            "Company Linkedin": "{{$('Loop Over Items').item.json.companyLinkedinUrl}}",
+            "Description Text": "={{$('Loop Over Items').item.json.descriptionText}}",
+            "Employment Type": "={{$json.employmentType}}",
+            "Job Function": "={{$json.jobFunction}}",
+            "AI Fit": "={{ $json.ai_fit }}",
+            "Cover Letter Draft": "={{ $json.cover_letter_draft }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "ID",
+              "displayName": "ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Title",
+              "displayName": "Title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Company Name",
+              "displayName": "Company Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Location",
+              "displayName": "Location",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Company Linkedin",
+              "displayName": "Company Linkedin",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Link",
+              "displayName": "Link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Apply URL",
+              "displayName": "Apply URL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Description Text",
+              "displayName": "Description Text",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Employment Type",
+              "displayName": "Employment Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Job Function",
+              "displayName": "Job Function",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Posted At",
+              "displayName": "Posted At",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Applicants Count",
+              "displayName": "Applicants Count",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "AI Fit",
+              "displayName": "AI Fit",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Missing Skills",
+              "displayName": "Missing Skills",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Fit Summary",
+              "displayName": "Fit Summary",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Cover Letter Draft",
+              "displayName": "Cover Letter Draft",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        2360,
+        100
+      ],
+      "id": "2cdf314f-f0d3-447e-aa7c-29bef5828e3a",
+      "name": "Google Sheets1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_IN_N8N",
+          "name": "googleSheetsOAuth2Api credential"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "REPLACE_TELEGRAM_CHAT_ID",
+        "text": "=🔥 NEW JOB MATCH FOUND 🔥  💼 Role: {{ $('Code').item.json.title }}  🏢 Company: {{ $('Code').item.json.companyName }}  📍 Location: {{ $('Code').item.json.location }}  ⭐ AI Fit: {{ $('Code').item.json.ai_fit }}  🛠 Missing Skills: {{ $('Code').item.json.missing_skills }}  📊 Fit Summary: {{ $('Code').item.json.fit_summary }}  🔗 Apply Here: {{ $('Code').item.json.applyUrl }}  🔗 Job Link: {{ $('Code').item.json.jobUrl }}  ✉ Cover Letter Draft Generated (Stored in Google Sheets)",
+        "additionalFields": {
+          "parse_mode": "=Markdown"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        2540,
+        100
+      ],
+      "id": "575d3985-1823-4005-8def-d0300e439ec8",
+      "name": "Telegram",
+      "webhookId": "REDACTED_WEBHOOK_ID",
+      "credentials": {
+        "telegramApi": {
+          "id": "REPLACE_IN_N8N",
+          "name": "telegramApi credential"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const score =\nparseInt(($json.output.ai_fit || \"0\").split(\"/\")[0]);\n\nreturn [\n{\njson: {\ntitle: $('Loop Over Items').item.json.title,\ncompanyName: $('Loop Over Items').item.json.companyName,\nlocation: $('Loop Over Items').item.json.location,\nemploymentType: $('Loop Over Items').item.json.employmentType,\njobFunction: $('Loop Over Items').item.json.jobFunction,\n\napplyUrl: $('Loop Over Items').item.json.applyUrl,\njobUrl: $('Loop Over Items').item.json.link,\n\nai_fit: $json.output.ai_fit || \"\",\nai_score: score,\n\nmissing_skills: $json.output.missing_skills || \"\",\nfit_summary: $json.output.fit_summary || \"\",\ncover_letter_draft: $json.output.cover_letter || \"\"\n}\n}\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2360,
+        -160
+      ],
+      "id": "20d2e109-4f55-456c-8719-07fb01a7f665",
+      "name": "Code"
+    },
+    {
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"ai_fit\": {\n      \"type\": \"string\"\n    },\n    \"missing_skills\": {\n      \"type\": \"string\"\n    },\n    \"fit_summary\": {\n      \"type\": \"string\"\n    },\n    \"cover_letter\": {\n      \"type\": \"string\"\n    }\n  },\n  \"required\": [\n    \"ai_fit\",\n    \"missing_skills\",\n    \"fit_summary\",\n    \"cover_letter\"\n  ]\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.2,
+      "position": [
+        2060,
+        -100
+      ],
+      "id": "464811e3-0f5e-4d1f-942e-ce9d79ac7654",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "amount": 3
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1280,
+        140
+      ],
+      "id": "666bfc7d-633e-48a1-8e7a-08f7d8507ab0",
+      "name": "Wait",
+      "webhookId": "REDACTED_WEBHOOK_ID"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Job Title:\n{{ $('Loop Over Items').item.json.title }}\n\nCompany:\n{{ $('Loop Over Items').item.json.companyName }}\n\nLocation:\n{{ $('Loop Over Items').item.json.location }}\n\nEmployment Type:\n{{ $('Loop Over Items').item.json.employmentType }}\n\nJob Description:\n{{ $('Loop Over Items').item.json.descriptionText.substring(0,3000) }}",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "=You are an expert technical recruiter.\n\nCandidate Profile:\n\nName: Asmit\nExperience: Fresher (0 years)\n\nSkills:\n- Python\n- SQL\n- JavaScript\n- C\n- C++\n- n8n\n- AI\n- Machine Learning\n\nAnalyze the job and determine how suitable it is.\n\nRules:\n\n- Score between 1 and 10.\n- 8-10 = strong fit.\n- 6-7 = moderate fit.\n- Below 6 = weak fit.\n- Keep missing skills concise.\n- Cover letter must be professional and tailored to the role.\n- Missing skills should be comma-separated.\n- Fit summary should be 2-4 sentences.\n\nReturn ONLY valid JSON.\n\nRequired format:\n\n{\n  \"ai_fit\": \"8/10\",\n  \"missing_skills\": \"AWS, Docker\",\n  \"fit_summary\": \"Strong fit for the role because...\",\n  \"cover_letter\": \"Dear Hiring Manager...\"\n}\n\nDo not return markdown.\nDo not return explanations.\nDo not wrap JSON in code blocks.\nReturn JSON only."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2,
+      "position": [
+        1860,
+        -240
+      ],
+      "id": "7b66cacb-50f7-4eda-ab53-2ed862e53082",
+      "name": "AI Agent1"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Apify",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Apify",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apify": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Compare Datasets",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Google Sheets": {
+      "main": [
+        [
+          {
+            "node": "Compare Datasets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compare Datasets": {
+      "main": [
+        [],
+        [],
+        [],
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Operation, do nothing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Sheets1": {
+      "main": [
+        [
+          {
+            "node": "Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "No Operation, do nothing": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent1": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveExecutionProgress": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "aa6ad6e3-e8d6-4c81-b0f2-ea501d65b376",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "REDACTED_INSTANCE_ID"
+  },
+  "id": "v6F9tZtgoPQxe2Tj",
+  "tags": []
+}
